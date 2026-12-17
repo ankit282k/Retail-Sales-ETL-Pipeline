@@ -1,9 +1,8 @@
 import pandas as pd
-from sqlalchemy import create_engine
+from airflow.providers.postgres.hooks.postgres import PostgresHook
 
-engine = create_engine(
-    "postgresql+psycopg2://airflow:airflow@postgres:5432/airflow"
-)
+hook = PostgresHook(postgres_conn_id="postgres_default")
+engine = hook.get_sqlalchemy_engine()
 
 def load_to_staging(csv_path, staging_table):
     df = pd.read_csv(csv_path)

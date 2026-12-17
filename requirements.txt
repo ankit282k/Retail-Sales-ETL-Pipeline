@@ -4,5 +4,7 @@ pandas
 sqlalchemy
 psycopg2-binary
 apache-airflow-providers-postgres
+pyspark==3.5.3
+apache-airflow-providers-apache-spark
 
 

@@ -1,9 +1,8 @@
 import pandas as pd
-from sqlalchemy import create_engine
+from airflow.providers.postgres.hooks.postgres import PostgresHook
 
-engine = create_engine(
-    "postgresql+psycopg2://airflow:airflow@retail-sales-etl-pipeline_58ac6a-postgres-1:5432/retail_db"
-)
+hook = PostgresHook(postgres_conn_id="postgres_default")
+engine = hook.get_sqlalchemy_engine()
 
 def load_fact(csv_path):
     df = pd.read_csv(csv_path)
